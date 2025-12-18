@@ -3734,7 +3734,13 @@
      * - Ramps the power up every N steps to approximate the speed trapezoid.
      * - Due to the limited power resolution this is only approximate.
      */
-    //#define LASER_POWER_TRAP
+    #define LASER_POWER_TRAP
+
+    #if defined(CUTTER_POWER_UNIT) && (CUTTER_POWER_UNIT == PWM255)
+      #define CUTTER_POWER_MAX 255
+    #else
+      #error "Please define here CUTTER_POWER_MAX value for your CUTTER_POWER_UNIT"
+    #endif
 
     //
     // Laser I2C Ammeter (High precision INA226 low/high side module)
